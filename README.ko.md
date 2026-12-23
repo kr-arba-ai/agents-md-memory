@@ -2,10 +2,10 @@
 
 # agents-md-memory
 
-### AI 도구를 바꿔도 프로젝트를 다시 설명하지 않아요
+### 여러 AI 코딩 도구를 위한 공유 프로젝트 메모리
 
-Claude Code, Codex, Antigravity가 프로젝트 기억을 함께 쓰게 하는 `AGENTS.md` 한 장입니다.<br>
-마크다운과 `grep`만 씁니다. 설치도, 서버도, 벡터 DB도 없습니다.
+Claude Code, Codex, Antigravity가 동일한 프로젝트 맥락을 이어받도록 하는 `AGENTS.md` 지침입니다.<br>
+Markdown 파일과 `grep`만 사용하며, 별도의 설치나 서버, 벡터 DB가 필요하지 않습니다.
 
 ![Markdown](https://img.shields.io/badge/형식-Markdown-2f6bff?style=for-the-badge&logo=markdown&logoColor=white)
 ![설치](https://img.shields.io/badge/설치-없음-12935b?style=for-the-badge)
@@ -18,7 +18,7 @@ Claude Code, Codex, Antigravity가 프로젝트 기억을 함께 쓰게 하는 `
 
 </div>
 
-## 왜 만들었나요
+## 배경
 
 Claude Code로 하던 일을 Codex로 이어서 하면, 새 도구는 무엇을 했고 무엇을 정했고 무엇이 실패했는지 모릅니다. 그래서 처음부터 다시 설명하거나, 같은 실수를 또 보게 됩니다.
 
