@@ -57,42 +57,22 @@ The AI creates `memory/` the first time it has something to record.
 
 ## Quick start
 
-**1. Copy two files into your project root.** If you already have an `AGENTS.md` or `CLAUDE.md`, do not run the commands below, because they overwrite it. Merge the contents by hand.
+1. Download [AGENTS.md](template/en/AGENTS.md) and [CLAUDE.md](template/en/CLAUDE.md). Open each file and use the download button at the top right.
+2. Put both files in the top folder of your project.
+3. Replace each "TBD" under "Project settings" in `AGENTS.md` to match your project. You can leave any you do not know yet.
 
-Bash
-
-```bash
-base=https://raw.githubusercontent.com/kr-arba-ai/agents-md-memory/main/template/en
-curl -fsSL "$base/AGENTS.md" -o AGENTS.md
-curl -fsSL "$base/CLAUDE.md" -o CLAUDE.md
+```text
+your-project/
+├── AGENTS.md
+├── CLAUDE.md
+└── (your existing files)
 ```
 
-PowerShell
+Now open your AI tool in that folder and work as usual. If the AI reports the last session, the current state, and the remaining work first, the guide is working.
 
-```powershell
-$base = 'https://raw.githubusercontent.com/kr-arba-ai/agents-md-memory/main/template/en'
-Invoke-WebRequest -UseBasicParsing "$base/AGENTS.md" -OutFile AGENTS.md
-Invoke-WebRequest -UseBasicParsing "$base/CLAUDE.md" -OutFile CLAUDE.md
-```
-
-**2. Fill in the project settings** at the top of `AGENTS.md`.
-
-```markdown
-- Repository type: public
-- Build, test, and run commands: cargo build / cargo test / cargo run
-- Do not touch: .env, deployment settings
-- Structure document: docs/ARCHITECTURE.md
-```
-
-Keep the explanations in parentheses that the template has on these lines. They are part of the rules.
-
-**3. Open your AI tool in that folder** and give it a small task. If it reports the last session, the current state, and the remaining work first, the guide is working.
-
-| Tool | How it finds the guide |
-| --- | --- |
-| Codex, Antigravity | Read `AGENTS.md` directly |
-| Claude Code | Reads `CLAUDE.md`, whose only line, `@AGENTS.md`, loads the guide |
-| Local models | Work only through an agent tool that reads `AGENTS.md` |
+- `CLAUDE.md` is a one-line file that makes Claude Code load `AGENTS.md`. You do not need it if you do not use Claude Code.
+- If you already have a file with the same name, merge the contents instead of overwriting it.
+- Local models work only through an agent tool that reads `AGENTS.md`.
 
 ## What it looks like
 

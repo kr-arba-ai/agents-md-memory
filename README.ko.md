@@ -57,42 +57,22 @@ flowchart LR
 
 ## 시작하기
 
-**1. 프로젝트 루트에 파일 두 개를 복사합니다.** 이미 `AGENTS.md`나 `CLAUDE.md`가 있다면 아래 명령이 덮어쓰므로 실행하지 말고, 내용을 직접 합치세요.
+1. [AGENTS.md](template/ko/AGENTS.md)와 [CLAUDE.md](template/ko/CLAUDE.md)를 받습니다. 파일을 열고 오른쪽 위 다운로드 버튼을 누르면 됩니다.
+2. 두 파일을 프로젝트 최상위 폴더에 넣습니다.
+3. `AGENTS.md` 위쪽 "프로젝트 설정"의 "미정"을 내 프로젝트에 맞게 바꿉니다. 아직 모르는 칸은 그대로 두어도 됩니다.
 
-PowerShell
-
-```powershell
-$base = 'https://raw.githubusercontent.com/kr-arba-ai/agents-md-memory/main/template/ko'
-Invoke-WebRequest -UseBasicParsing "$base/AGENTS.md" -OutFile AGENTS.md
-Invoke-WebRequest -UseBasicParsing "$base/CLAUDE.md" -OutFile CLAUDE.md
+```text
+내-프로젝트/
+├── AGENTS.md
+├── CLAUDE.md
+└── (원래 있던 파일들)
 ```
 
-Bash
+이제 그 폴더에서 AI 도구를 열고 평소처럼 일을 시키면 됩니다. AI가 지난 세션, 지금 상태, 남은 일을 먼저 보고하면 제대로 적용된 것입니다.
 
-```bash
-base=https://raw.githubusercontent.com/kr-arba-ai/agents-md-memory/main/template/ko
-curl -fsSL "$base/AGENTS.md" -o AGENTS.md
-curl -fsSL "$base/CLAUDE.md" -o CLAUDE.md
-```
-
-**2. `AGENTS.md` 위쪽의 프로젝트 설정을 채웁니다.**
-
-```markdown
-- 저장소 종류: 공개
-- 빌드·테스트·실행 명령: cargo build / cargo test / cargo run
-- 건드리지 말 것: .env, 배포 설정
-- 구조 문서: docs/ARCHITECTURE.md
-```
-
-템플릿의 이 줄들에 있는 괄호 안 설명은 지우지 마세요. 그 설명도 AI에게 주는 규칙입니다.
-
-**3. 그 폴더에서 AI 도구를 열고** 작은 작업을 하나 시켜 봅니다. 지난 세션, 지금 상태, 남은 일을 먼저 보고하면 제대로 적용된 것입니다.
-
-| 도구 | 지침을 읽는 방법 |
-| --- | --- |
-| Codex, Antigravity | `AGENTS.md`를 바로 읽습니다 |
-| Claude Code | `CLAUDE.md`를 읽고, 그 안의 `@AGENTS.md` 한 줄로 지침을 불러옵니다 |
-| 로컬 모델 | `AGENTS.md`를 읽는 에이전트 도구로 실행할 때만 적용됩니다 |
+- `CLAUDE.md`는 Claude Code가 `AGENTS.md`를 불러오게 하는 한 줄짜리 파일입니다. Claude Code를 쓰지 않으면 없어도 됩니다.
+- 이미 같은 이름의 파일이 있다면 덮어쓰지 말고 내용을 합치세요.
+- 로컬 모델은 `AGENTS.md`를 읽는 에이전트 도구로 실행할 때만 적용됩니다.
 
 ## 실제 모습
 
